@@ -5,20 +5,35 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "pl.planerdnia.app"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundImage": "./assets/android-icon-background.png"
+      },
+      "package": "pl.planerdnia.app"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+  "favicon": "./assets/icon.png",
+  "name": "PlanerDnia",
+  "shortName": "PlanerDnia",
+  "lang": "pl",
+  "display": "standalone",
+  "backgroundColor": "#ffffff",
+  "themeColor": "#1B365D",
+  "bundler": "metro"
+},
+    "plugins": [
+      "expo-notifications"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1f7cc8a9-cc39-4362-9ec4-60574b774e9b"
+      }
     }
   }
 }
