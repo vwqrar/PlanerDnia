@@ -353,6 +353,19 @@ function Seg({ options, value, onChange, c, s }) {
   );
 }
 
+/* ---------- natywne pola daty i godziny w przeglądarce ---------- */
+function webInput(type, value, onChange, c) {
+  return React.createElement('input', {
+    type, value,
+    onChange: (e) => onChange(e.target.value),
+    style: {
+      height: 48, width: '100%', boxSizing: 'border-box', borderRadius: 12, border: `1px solid ${c.line}`,
+      background: c.surface, color: c.fg, padding: '0 14px', fontSize: 15, fontFamily: 'inherit',
+      colorScheme: c === DARK ? 'dark' : 'light',
+    },
+  });
+}
+
 /* ---------- formularz ---------- */
 function TaskForm({ task, defaultDate, c, s, onCancel, onSave, onDelete }) {
   const initTime = () => {
@@ -402,11 +415,15 @@ function TaskForm({ task, defaultDate, c, s, onCancel, onSave, onDelete }) {
           </View>
           <View>
             <Text style={s.lbl}>Dzień</Text>
-            <Pressable style={s.field} onPress={() => setPicker('date')}><Text style={s.fieldTxt}>{longDate(date)}</Text></Pressable>
+            {Platform.OS === 'web'
+              ? webInput('date', date, (v) => v && setDate(v), c)
+              : <Pressable style={s.field} onPress={() => setPicker('date')}><Text style={s.fieldTxt}>{longDate(date)}</Text></Pressable>}
           </View>
           <View>
             <Text style={s.lbl}>Godzina</Text>
-            <Pressable style={s.field} onPress={() => setPicker('time')}><Text style={s.fieldTxt}>{time}</Text></Pressable>
+            {Platform.OS === 'web'
+              ? webInput('time', time, (v) => v && setTime(v), c)
+              : <Pressable style={s.field} onPress={() => setPicker('time')}><Text style={s.fieldTxt}>{time}</Text></Pressable>}
           </View>
           {picker && (
             <DateTimePicker value={dateObj} mode={picker} is24Hour display={Platform.OS === 'ios' ? 'spinner' : 'default'}
